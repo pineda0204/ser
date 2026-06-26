@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Red de Apoyo y Esperanza</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-size: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6em;
+            background-color: #ffffff;
+            color: #4a4a4a;
+            margin: 0;
+            padding: 0;
+        }
+        .contenedor {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ENCABEZADO */
+        .encabezado { 
+            background: #fdfbf7; 
+            padding: 20px 0;
+            border-bottom: 3px solid #2ecc71;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2ecc71;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        /* SECCIÓN PRINCIPAL */
+        .contenido-contacto {
+            padding: 60px 0;
+            background: radial-gradient(circle at 50% 10%, #fffbf2, #ffffff);
+        }
+        .introduccion {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+        }
+        .introduccion h1 {
+            color: #2ecc71;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 0px #ffffff;
+        }
+        .introduccion p {
+            font-size: 1.15em;
+            color: #5a5a5a;
+        }
+
+        /* DISEÑO DOS COLUMNAS */
+        .bloque-contacto {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .columna-formulario {
+            flex: 1;
+            min-width: 300px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(46, 204, 113, 0.15);
+            border: 1px solid #fdfbf7;
+        }
+        .columna-info {
+            flex: 1;
+            min-width: 300px;
+            background: #fdfbf7;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        /* FORMULARIO */
+        .grupo-formulario {
+            margin-bottom: 20px;
+        }
+        .grupo-formulario label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+        .grupo-formulario input,
+        .grupo-formulario textarea,
+        .grupo-formulario select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #2ecc71;
+            border-radius: 6px;
+            background-color: #ffffff;
+            font-size: 1em;
+            color: #4a4a4a;
+            outline: none;
+        }
+        .grupo-formulario input:focus,
+        .grupo-formulario textarea:focus,
+        .grupo-formulario select:focus {
+            border-color: #e74c3c;
+        }
+        
+        .boton-enviar {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #2ecc71;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.25em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 0 #25a25a;
+            transition: background 0.2s;
+        }
+        .boton-enviar:hover {
+            background: #e74c3c;
+            box-shadow: 0 4px 0 0 #c0392b;
+        }
+
+        /* LLEYENDA DE ÉXITO (OCULTA POR DEFECTO) */
+        .leyenda-registro {
+            display: none;
+            background: #fffbf2;
+            border: 2px dashed #2ecc71;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        .leyenda-registro h2 {
+            color: #2ecc71;
+            margin-top: 0;
+        }
+        .leyenda-registro p {
+            font-size: 1.1em;
+            color: #4a4a4a;
+            margin-bottom: 15px;
+        }
+        .leyenda-registro .importante {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* COLUMNA DE INFORMACIÓN DE AYUDA */
+        .columna-info h2 {
+            color: #e74c3c;
+            margin-top: 0;
+            font-size: 1.75em;
+        }
+        .columna-info p {
+            margin-bottom: 25px;
+        }
+        .tarjeta-emergencia {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e74c3c;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .tarjeta-emergencia h3 {
+            margin: 0 0 10px 0;
+            color: #2ecc71;
+        }
+        .tarjeta-emergencia .telefono {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* PIE DE PÁGINA */
+        .piedepagina {   
+            background: #fdfbf7;
+            padding: 30px 0;
+            border-top: 1px solid #2ecc71;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        .piedepagina p {
+            margin: 5px 0;
+            color: #7a7a7a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="contenedor">
+            <a href="#" class="logo">Vida & Esperanza</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <main class="contenido-contacto">
+        <div class="contenedor">
+            
+            <div class="introduccion">
+                <h1>No estás solo, estamos listos para escucharte</h1>
+                <p>Si tú o un ser querido están pasando por una situación difícil relacionada con la drogadicción, escríbenos. Ofrecemos orientación confidencial, libre de juicios y orientada a la recuperación.</p>
+            </div>
+
+            <div class="bloque-contacto">
+                
+                <!-- COLUMNA DEL FORMULARIO / LEYENDA -->
+                <div class="columna-formulario">
+                    
+                    <!-- Formulario de contacto -->
+                    <form id="formContacto" onsubmit="mostrarLeyenda(event)">
+                        <div class="grupo-formulario">
+                            <label for="nombre">Tu Nombre (puede ser un pseudónimo)</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+                        </div>
+
+                        <div class="grupo-formulario">
+                            <label for="correo">Correo Electrónico de Contacto</label>
+                            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+                        </div>
+
+                        <div class="grupo-formulario">
+                            <label for="motivo">¿En qué podemos ayudarte?</label>
+                            <select id="motivo" name="motivo" required>
+                                <option value="">Selecciona una opción...</option>
+                                <option value="personal">Necesito ayuda para mí</option>
+                                <option value="familiar">Busco ayuda para un familiar o amigo</option>
+                                <option value="informacion">Información general sobre prevención</option>
+                                <option value="otro">Otro motivo</option>
+                            </select>
+                        </div>
+
+                        <div class="grupo-formulario">
+                            <label for="mensaje">Cuéntanos tu situación (Completamente confidencial)</label>
+                            <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="boton-enviar">Enviar Mensaje de Apoyo</button>
+                    </form>
+
+                    <!-- LEYENDA QUE SALDRÁ AL REGISTRARSE -->
+                    <div id="leyendaExito" class="leyenda-registro">
+                        <h2>¡Tu mensaje ha sido recibido con éxito!</h2>
+                        <p>Valoramos profundamente tu valentía al dar este primer paso.</p>
+                        <p class="importante">Un especialista de nuestro equipo revisará tu caso de manera estrictamente confidencial. Te responderemos al correo proporcionado en un lapso menor a 24 horas.</p>
+                        <p>Por favor, mantente atento a tu bandeja de entrada (y a la carpeta de correo no deseado).</p>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA DE INFORMACIÓN DE APOYO DIRECTO -->
+                <div class="columna-info">
+                    <h2>Líneas de Ayuda Inmediata</h2>
+                    <p>Si te encuentras en una situación de crisis urgente o necesitas hablar con un profesional de la salud de inmediato, te sugerimos utilizar los siguientes canales gratuitos abiertos las 24 horas:</p>
+                    
+                    <div class="tarjeta-emergencia">
+                        <h3>Línea de Atención Nacional</h3>
+                        <span class="telefono">01-800-911-2000</span>
+                        <p>Atención gratuita, confidencial y personalizada de profesionales de la salud.</p>
+                    </div>
+
+                    <div class="tarjeta-emergencia">
+                        <h3>Centro de Mensajería Directa</h3>
+                        <p>Envía la palabra <strong>"AYUDA"</strong> por mensaje de texto para recibir atención de texto inmediata.</p>
+                    </div>
+
+                    <p style="font-size: 0.9em; color: #7a7a7a; text-align: center; margin-top: 20px;">
+                        * Toda la información compartida a través de este portal está protegida bajo estrictas políticas de confidencialidad médica y de asistencia social.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="piedepagina">
+        <div class="contenedor">
+            <p>&copy; 2026 Red de Apoyo Vida & Esperanza. Todos los derechos reservados.</p>
+            <p>Portal de orientación y prevención contra las adicciones.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT PARA INTERACCIÓN -->
+    <script>
+        function mostrarLeyenda(event) {
+            // Evita que la página se recargue para poder ver el efecto
+            event.preventDefault(); 
+            
+            // Oculta el formulario
+            document.getElementById('formContacto').style.display = 'none';
+            
+            // Muestra la leyenda de éxito
+            document.getElementById('leyendaExito').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
